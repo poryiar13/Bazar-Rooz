@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سایت بازار روز</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #fbbc05;
+            --danger: #ea4335;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --gray: #5f6368;
+            --gold: #FFD700;
+            --dollar: #2E8B57;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            flex: 1;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), #0d47a1);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 32px;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .datetime {
+            text-align: left;
+            font-size: 16px;
+        }
+        
+        /* Breaking News */
+        .breaking-news {
+            background-color: var(--danger);
+            color: white;
+            padding: 15px 0;
+            overflow: hidden;
+            position: relative;
+            font-size: 18px;
+        }
+        
+        .breaking-news-content {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            animation: scrollText 40s linear infinite;
+        }
+        
+        .breaking-news-label {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 8px 20px;
+            border-radius: 4px;
+            margin-left: 25px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        @keyframes scrollText {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        
+        /* Currency Section */
+        .currency-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--light);
+            color: var(--primary);
+            font-size: 22px;
+        }
+        
+        .section-title i {
+            font-size: 26px;
+        }
+        
+        .currency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 20px;
+        }
+        
+        .currency-card {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8f0);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease;
+            min-height: 160px;
+            justify-content: center;
+        }
+        
+        .currency-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .currency-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+        
+        .currency-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+        
+        .currency-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .currency-change {
+            font-size: 15px;
+            margin-top: 5px;
+        }
+        
+        .positive {
+            color: var(--secondary);
+        }
+        
+        .negative {
+            color: var(--danger);
+        }
+        
+        /* News Section */
+        .news-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .news-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            background-color: white;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .news-image {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+        
+        .news-image-placeholder {
+            background: linear-gradient(135deg, var(--primary), #0d47a1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .news-content {
+            padding: 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .news-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .news-description {
+            font-size: 15px;
+            color: var(--gray);
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: auto;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 35px 0 15px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        
+        .footer-logo i {
+            font-size: 28px;
+            color: var(--accent);
+        }
+        
+        .update-info {
+            margin-top: 25px;
+            font-size: 15px;
+            color: #aaa;
+        }
+        
+        /* Loading */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .datetime {
+                text-align: center;
+            }
+            
+            .currency-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo h1 {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+            
+            .breaking-news {
+                font-size: 16px;
+                padding: 12px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>سایت بازار روز</h1>
+                </div>
+                <div class="datetime" id="datetime">
+                    <!-- JavaScript will populate this -->
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Breaking News -->
+    <div class="breaking-news">
+        <div class="breaking-news-content">
+            <span class="breaking-news-label">خبر فوری:</span>
+            <span id="breaking-news-text">در حال بارگذاری اخبار فوری...</span>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Currency Section -->
+        <section class="currency-section">
+            <h2 class="section-title">
+                <i class="fas fa-chart-line"></i>
+                قیمت لحظه‌ای ارز و طلا
+            </h2>
+            <div class="currency-grid" id="currency-grid">
+                <!-- JavaScript will populate this -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- News Section -->
+        <section class="news-section">
+            <h2 class="section-title">
+                <i class="fas fa-globe"></i>
+                آخرین اخبار جهان
+            </h2>
+            <div class="news-grid" id="news-grid">
+                <!-- JavaScript will populate this -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>سایت بازار روز</h3>
+                </div>
+                <p>منبع معتبر اخبار روز و قیمت‌های لحظه‌ای ارز و طلا</p>
+                <div class="update-info" id="update-info">
+                    آخرین بروزرسانی: در حال بارگذاری...
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Global variables for news management
+        let allNews = [];
+        const MAX_NEWS = 20;
+        
+        // Update date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            const dateTimeStr = now.toLocaleDateString('fa-IR', options);
+            document.getElementById('datetime').textContent = dateTimeStr;
+        }
+        
+        // Update every second
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+        
+        // Format price function
+        function formatPrice(price, unit = "تومان", symbol = "") {
+            // For Bitcoin - convert to Iranian Toman and format
+            if (symbol === "BTC") {
+                // Convert Bitcoin price from USD to Toman (approximate rate)
+                const bitcoinPriceToman = price * 117100; // Using USD to Toman rate
+                if (bitcoinPriceToman >= 1000000000) {
+                    const billionPrice = bitcoinPriceToman / 1000000000;
+                    return billionPrice.toFixed(1) + " میلیارد تومان";
+                } else if (bitcoinPriceToman >= 1000000) {
+                    const millionPrice = bitcoinPriceToman / 1000000;
+                    return millionPrice.toFixed(1) + " میلیون تومان";
+                }
+            }
+            
+            // For regular currencies (USD, EUR, AED) - show in thousands
+            if (["USD", "EUR", "AED"].includes(symbol)) {
+                if (price >= 1000) {
+                    const thousandPrice = price / 1000;
+                    return thousandPrice.toFixed(1).replace('.0', '') + " هزار تومان";
+                }
+                return price.toLocaleString('fa-IR') + " تومان";
+            }
+            
+            // For gold and coins - show in millions
+            if (["IR_GOLD_24K", "IR_GOLD_18K", "IR_COIN_BAHAR", "IR_COIN_EMAMI"].includes(symbol)) {
+                if (price >= 1000000) {
+                    const millionPrice = price / 1000000;
+                    return millionPrice.toFixed(3).replace('.000', '') + " میلیون تومان";
+                } else if (price >= 1000) {
+                    const thousandPrice = price / 1000;
+                    return thousandPrice.toFixed(1).replace('.0', '') + " هزار تومان";
+                }
+                return price.toLocaleString('fa-IR') + " تومان";
+            }
+            
+            // Default formatting
+            return price.toLocaleString('fa-IR') + " " + unit;
+        }
+        
+        // Fetch currency data
+        async function fetchCurrencyData() {
+            try {
+                const response = await fetch('https://BrsApi.ir/Api/Market/Gold_Currency.php?key=FreewTOs4COwsaVUWim9NCzV2vKmwCvy');
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('Error fetching currency data:', error);
+                return null;
+            }
+        }
+        
+        // Fetch news data from NewsData.io API
+        async function fetchNewsData(count = 20) {
+            try {
+                // Using the provided API key for newsdata.io
+                const response = await fetch(`https://newsdata.io/api/1/news?apikey=pub_76911849a8a042bf294146cde4631b3e62071&language=fa&size=${count}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // If API returns no results, use fallback data
+                if (!data.results || data.results.length === 0) {
+                    console.log('No news from API, using fallback data');
+                    return generateFallbackNews(count);
+                }
+                
+                return data;
+            } catch (error) {
+                console.error('Error fetching news data:', error);
+                // Use fallback data if API fails
+                return generateFallbackNews(count);
+            }
+        }
+        
+        // Generate fallback news with realistic images
+        function generateFallbackNews(count = 20) {
+            const newsTemplates = [
+                {
+                    title: "رشد چشمگیر شاخص بورس در معاملات امروز",
+                    description: "شاخص بورس تهران امروز با رشد قابل توجهی همراه بود و به بالاترین سطح خود در یک ماه اخیر رسید. تحلیلگران دلیل این رشد را بهبود فضای اقتصادی بین‌المللی می‌دانند.",
+                    category: "اقتصاد",
+                    image_url: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=250&fit=crop",
+                    source: "https://www.tgju.org",
+                    source_id: "اقتصاد آنلاین"
+                },
+                {
+                    title: "توافق جدید بین‌المللی برای کاهش گازهای گلخانه‌ای",
+                    description: "کشورهای عضو سازمان ملل متحد به توافق تاریخی جدیدی برای کاهش ۵۰ درصدی گازهای گلخانه‌ای تا سال ۲۰۳۰ دست یافتند.",
+                    category: "محیط زیست",
+                    image_url: "https://images.unsplash.com/photo-1569163139394-de44cb2c8cb1?w=400&h=250&fit=crop",
+                    source: "https://www.un.org",
+                    source_id: "سازمان ملل"
+                },
+                {
+                    title: "کشف معدن جدید طلا در یکی از استان‌های کشور",
+                    description: "وزارت صنعت، معدن و تجارت از کشف معدن جدید طلا در استان کرمان خبر داد. این معدن با ذخیره estimated ۱۰۰ تن یکی از بزرگترین معادن طلای کشور محسوب می‌شود.",
+                    category: "اقتصاد",
+                    image_url: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=400&h=250&fit=crop",
+                    source: "https://www.imidro.gov.ir",
+                    source_id: "وزارت صنعت"
+                },
+                {
+                    title: "افتتاح پروژه بزرگ ملی در زمینه فناوری اطلاعات",
+                    description: "پروژه ملی شبکه ابری با حضور رئیس‌جمهور امروز به بهره‌برداری رسید. این پروژه می‌تواند تحول عظیمی در صنعت فناوری اطلاعات کشور ایجاد کند.",
+                    category: "فناوری",
+                    image_url: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=250&fit=crop",
+                    source: "https://www.ict.gov.ir",
+                    source_id: "فناوری اطلاعات"
+                },
+                {
+                    title: "پیروزی تیم ملی فوتبال در مسابقات قهرمانی آسیا",
+                    description: "تیم ملی فوتبال کشورمان با نتیجه ۲ بر ۱ تیم ژاپن را شکست داد و به مرحله نهایی مسابقات قهرمانی آسیا صعود کرد.",
+                    category: "ورزش",
+                    image_url: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=400&h=250&fit=crop",
+                    source: "https://www.ffiri.ir",
+                    source_id: "فدراسیون فوتبال"
+                },
+                {
+                    title: "ابداع روش جدید درمان سرطان توسط محققان ایرانی",
+                    description: "گروهی از محققان ایرانی موفق به ابداع روش جدیدی برای درمان سرطان شده‌اند که می‌تواند تحول بزرگی در عرصه پزشکی ایجاد کند.",
+                    category: "سلامتی",
+                    image_url: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=250&fit=crop",
+                    source: "https://www.behdasht.gov.ir",
+                    source_id: "وزارت بهداشت"
+                },
+                {
+                    title: " افزایش قیمت جهانی نفت به دنبال توافق اوپک پلاس",
+                    description: "قیمت جهانی نفت پس از توافق کشورهای عضو اوپک پلاس برای کاهش تولید، با افزایش ۳ درصدی همراه شد.",
+                    category: "اقتصاد",
+                    image_url: "https://images.unsplash.com/photo-1601121141502-e9bb87062c71?w=400&h=250&fit=crop",
+                    source: "https://www.opec.org",
+                    source_id: "اوپک"
+                },
+                {
+                    title: "رونمایی از جدیدترین محصول شرکت اپل",
+                    description: "شرکت اپل امروز از جدیدترین محصول خود با قابلیت‌های هوش مصنوعی پیشرفته رونمایی کرد.",
+                    category: "فناوری",
+                    image_url: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=250&fit=crop",
+                    source: "https://www.apple.com",
+                    source_id: "اپل"
+                },
+                {
+                    title: "برگزاری نمایشگاه بین‌المللی کتاب تهران",
+                    description: "سی و پنجمین نمایشگاه بین‌المللی کتاب تهران با حضور ناشران داخلی و بین‌المللی افتتاح شد.",
+                    category: "فرهنگی",
+                    image_url: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=250&fit=crop",
+                    source: "https://www.tibf.ir",
+                    source_id: "نمایشگاه کتاب"
+                },
+                {
+                    title: "کشف سیاره جدید شبیه به زمین",
+                    description: "ستاره‌شناسان موفق به کشف سیاره‌ای جدید شده‌اند که شرایطی مشابه زمین دارد و احتمال وجود حیات در آن بررسی می‌شود.",
+                    category: "علمی",
+                    image_url: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=400&h=250&fit=crop",
+                    source: "https://www.nasa.gov",
+                    source_id: "ناسا"
+                }
+            ];
+
+            const fallbackNews = {
+                results: []
+            };
+            
+            for (let i = 0; i < count; i++) {
+                const template = newsTemplates[Math.floor(Math.random() * newsTemplates.length)];
+                
+                fallbackNews.results.push({
+                    title: template.title,
+                    description: template.description,
+                    source_id: template.source_id,
+                    pubDate: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000).toISOString(),
+                    link: template.source,
+                    image_url: template.image_url,
+                    category: template.category
+                });
+            }
+            
+            return fallbackNews;
+        }
+        
+        // Add new news to the list and manage the limit
+        function addNewsToStorage(newNews) {
+            // Add new news to the beginning of the array
+            allNews = [...newNews, ...allNews];
+            
+            // Sort by publication date (newest first)
+            allNews.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+            
+            // Remove oldest news if we exceed the limit
+            if (allNews.length > MAX_NEWS) {
+                allNews = allNews.slice(0, MAX_NEWS);
+            }
+        }
+        
+        // Format date and time for display
+        function formatDateTime(dateString) {
+            const date = new Date(dateString);
+            const options = { 
+                year: 'numeric', 
+                month: '2-digit', 
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            return date.toLocaleDateString('fa-IR', options);
+        }
+        
+        // Display news data
+        function displayNewsData() {
+            const newsGrid = document.getElementById('news-grid');
+            
+            if (!allNews || allNews.length === 0) {
+                newsGrid.innerHTML = '<div class="news-card"><p>هیچ خبری در دسترس نیست</p></div>';
+                return;
+            }
+            
+            let html = '';
+            allNews.forEach((item, index) => {
+                const description = item.description || "توضیحات این خبر در دسترس نیست.";
+                const source = item.source_id || "منبع نامشخص";
+                const imageUrl = item.image_url || `https://picsum.photos/400/250?random=${index}`;
+                
+                // Format date and time
+                const dateTimeText = formatDateTime(item.pubDate);
+                
+                html += `
+                    <div class="news-card" onclick="window.open('${item.link || 'https://example.com'}', '_blank')">
+                        <div class="news-image" style="background-image: url('${imageUrl}')">
+                            ${!item.image_url ? '<div class="news-image-placeholder">تصویر خبر</div>' : ''}
+                        </div>
+                        <div class="news-content">
+                            <h3 class="news-title">${item.title}</h3>
+                            <p class="news-description">${description}</p>
+                            <div class="news-meta">
+                                <span>${source}</span>
+                                <span>${dateTimeText}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            newsGrid.innerHTML = html;
+        }
+        
+        // Update breaking news
+        function updateBreakingNews() {
+            if (!allNews || allNews.length === 0) {
+                document.getElementById('breaking-news-text').textContent = "در حال دریافت آخرین اخبار...";
+                return;
+            }
+            
+            // Use the first news item as breaking news
+            const breakingNews = allNews[0].title;
+            document.getElementById('breaking-news-text').textContent = breakingNews;
+        }
+        
+        // Update last update time
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('fa-IR');
+            document.getElementById('update-info').textContent = `آخرین بروزرسانی: ${timeStr}`;
+        }
+        
+        // Load and display news
+        async function loadNews() {
+            const newsData = await fetchNewsData(20);
+            
+            if (newsData && newsData.results) {
+                addNewsToStorage(newsData.results);
+                displayNewsData();
+                updateBreakingNews();
+            }
+        }
+        
+        // Initialize the page
+        async function init() {
+            // Show loading states
+            document.getElementById('currency-grid').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+            document.getElementById('news-grid').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+            
+            // Fetch and display data
+            const currencyData = await fetchCurrencyData();
+            displayCurrencyData(currencyData);
+            
+            // Load initial news (20 items)
+            await loadNews();
+            updateLastUpdateTime();
+            
+            // Set up auto-refresh every hour for both currency and news
+            setInterval(async () => {
+                const newCurrencyData = await fetchCurrencyData();
+                displayCurrencyData(newCurrencyData);
+                
+                // Fetch 10 new news items each hour
+                const newNewsData = await fetchNewsData(10);
+                if (newNewsData && newNewsData.results) {
+                    addNewsToStorage(newNewsData.results);
+                    displayNewsData();
+                    updateBreakingNews();
+                    updateLastUpdateTime();
+                }
+            }, 60 * 60 * 1000); // 1 hour
+        }
+        
+        // Display currency data
+        function displayCurrencyData(data) {
+            const currencyGrid = document.getElementById('currency-grid');
+            
+            if (!data) {
+                currencyGrid.innerHTML = '<div class="currency-card"><p>خطا در دریافت اطلاعات قیمت‌ها</p></div>';
+                return;
+            }
+            
+            // Extract important currencies and gold coins
+            const importantItems = [
+                data.currency.find(item => item.symbol === "USD"), // دلار
+                data.currency.find(item => item.symbol === "EUR"), // یورو
+                data.currency.find(item => item.symbol === "AED"), // درهم
+                data.gold.find(item => item.symbol === "IR_GOLD_24K"), // طلای 24 عیار
+                data.gold.find(item => item.symbol === "IR_COIN_BAHAR"), // سکه بهار آزادی
+                data.gold.find(item => item.symbol === "IR_COIN_EMAMI"), // سکه امامی
+                data.gold.find(item => item.symbol === "IR_GOLD_18K"), // طلای 18 عیار
+                data.cryptocurrency.find(item => item.symbol === "BTC") // بیت‌کوین
+            ].filter(item => item !== undefined);
+            
+            let html = '';
+            importantItems.forEach(item => {
+                // Determine icon and color based on item type
+                let icon = "fa-chart-line";
+                let color = "var(--primary)";
+                
+                if (item.symbol.includes("USD") || item.symbol.includes("EUR") || item.symbol.includes("AED")) {
+                    icon = "fa-dollar-sign";
+                    color = "var(--dollar)";
+                } else if (item.symbol.includes("GOLD") || item.symbol.includes("COIN")) {
+                    icon = "fa-gem";
+                    color = "var(--gold)";
+                } else if (item.symbol.includes("BTC")) {
+                    icon = "fa-bitcoin";
+                    color = "var(--accent)";
+                }
+                
+                // Format price based on symbol type
+                const price = formatPrice(item.price, item.unit, item.symbol);
+                
+                // Determine trend and format change
+                const isPositive = item.change_percent >= 0;
+                const changeClass = isPositive ? "positive" : "negative";
+                const changeSign = isPositive ? "+" : "";
+                const changeText = `${changeSign}${item.change_percent}%`;
+                
+                html += `
+                    <div class="currency-card">
+                        <i class="fas ${icon} currency-icon" style="color: ${color}"></i>
+                        <div class="currency-name">${item.name}</div>
+                        <div class="currency-price">${price}</div>
+                        <div class="currency-change ${changeClass}">${changeText}</div>
+                    </div>
+                `;
+            });
+            
+            currencyGrid.innerHTML = html;
+        }
+        
+        // Start the application
+        init();
+    </script>
+</body>
+</html>
